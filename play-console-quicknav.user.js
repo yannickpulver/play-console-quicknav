@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Play Console Quick Nav
 // @namespace    yannickpulver
-// @version      1.3
+// @version      1.4
 // @description  Pin the links that actually matter to the top of the Play Console sidebar
 // @match        https://play.google.com/console/*
 // @grant        none
@@ -89,6 +89,14 @@
           a.appendChild(i);
         }
         a.appendChild(document.createTextNode(label));
+        // Navigate client-side like the native menu (the console router listens to popstate);
+        // plain href is kept for cmd/middle-click and copy-link
+        a.addEventListener('click', (ev) => {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+          ev.preventDefault();
+          history.pushState(null, '', a.href);
+          window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+        });
         section.appendChild(a);
       }
     }
@@ -113,6 +121,7 @@
     if (anchor.nextElementSibling !== section) anchor.after(section);
   }
 
-  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+  // Observe documentElement, not body — the console replaces <body> during SPA navigation
+  new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true });
   sync();
 })();
