@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Play Console Quick Nav
 // @namespace    yannickpulver
-// @version      1.2
+// @version      1.3
 // @description  Pin the links that actually matter to the top of the Play Console sidebar
 // @match        https://play.google.com/console/*
 // @grant        none
@@ -11,13 +11,17 @@
 (function () {
   'use strict';
 
-  const LINKS = [
-    ['Store listing', 'main-store-listing', 'storefront'],
-    ['Internal testing', 'tracks/internal-testing', 'science'],
-    ['Closed testing', 'closed-testing', 'lock'],
-    ['Open testing', 'tracks/open-testing', 'public'],
-    ['Production', 'tracks/production', 'rocket_launch'],
-    ['App signing', 'keymanagement', 'key'],
+  const GROUPS = [
+    ['App', [
+      ['Store listing', 'main-store-listing', 'storefront'],
+      ['App signing', 'keymanagement', 'key'],
+    ]],
+    ['Releases', [
+      ['Internal testing', 'tracks/internal-testing', 'science'],
+      ['Closed testing', 'closed-testing', 'lock'],
+      ['Open testing', 'tracks/open-testing', 'public'],
+      ['Production', 'tracks/production', 'rocket_launch'],
+    ]],
   ];
 
   const style = document.createElement('style');
@@ -69,22 +73,24 @@
     section.id = 'pc-quicknav';
     section.dataset.base = base;
     for (const [k, v] of Object.entries(t)) if (k.startsWith('--')) section.style.setProperty(k, v);
-    const title = document.createElement('div');
-    title.className = 'qn-title';
-    title.textContent = 'Quick';
-    section.appendChild(title);
-    for (const [label, path, icon] of LINKS) {
-      // Play Console enforces Trusted Types CSP — innerHTML is blocked, build DOM directly
-      const a = document.createElement('a');
-      a.href = `${base}/${path}`;
-      if (t._hasIconFont) {
-        const i = document.createElement('span');
-        i.className = 'qn-icon';
-        i.textContent = icon;
-        a.appendChild(i);
+    for (const [groupTitle, links] of GROUPS) {
+      const title = document.createElement('div');
+      title.className = 'qn-title';
+      title.textContent = groupTitle;
+      section.appendChild(title);
+      for (const [label, path, icon] of links) {
+        // Play Console enforces Trusted Types CSP — innerHTML is blocked, build DOM directly
+        const a = document.createElement('a');
+        a.href = `${base}/${path}`;
+        if (t._hasIconFont) {
+          const i = document.createElement('span');
+          i.className = 'qn-icon';
+          i.textContent = icon;
+          a.appendChild(i);
+        }
+        a.appendChild(document.createTextNode(label));
+        section.appendChild(a);
       }
-      a.appendChild(document.createTextNode(label));
-      section.appendChild(a);
     }
     return section;
   }

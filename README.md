@@ -6,16 +6,16 @@ A tiny userscript that pins the links you actually need to the top of the Google
 
 ## What you get
 
-A **Quick** section right below "All apps" on every app page:
+Two pinned groups right below "All apps" on every app page:
 
-| Link | Where it goes |
-|---|---|
-| Store listing | Edit page of the default store listing |
-| Internal testing | Internal testing track |
-| Closed testing | Closed testing tracks |
-| Open testing | Open testing track |
-| Production | Production track |
-| App signing | Signing key certificates (`/keymanagement` — no longer linked anywhere in the new nav) |
+| Group | Link | Where it goes |
+|---|---|---|
+| App | Store listing | Edit page of the default store listing |
+| App | App signing | Signing key certificates (`/keymanagement` — no longer linked anywhere in the new nav) |
+| Releases | Internal testing | Internal testing track |
+| Releases | Closed testing | Closed testing tracks |
+| Releases | Open testing | Open testing track |
+| Releases | Production | Production track |
 
 Works across all your developer accounts and apps — links are built from the current URL.
 
@@ -27,7 +27,7 @@ Works across all your developer accounts and apps — links are built from the c
 
 ## Customize
 
-Edit the `LINKS` array at the top of the script — each entry is `[label, path, icon]`, where `path` is appended to `/console/u/<u>/developers/<devId>/app/<appId>/` and `icon` is any [Google Symbols](https://fonts.google.com/icons) ligature name.
+Edit the `GROUPS` array at the top of the script — each group is `[title, links]` and each link is `[label, path, icon]`, where `path` is appended to `/console/u/<u>/developers/<devId>/app/<appId>/` and `icon` is any [Google Symbols](https://fonts.google.com/icons) ligature name.
 
 ## How it stays native-looking
 
