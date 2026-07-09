@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Play Console Quick Nav
 // @namespace    yannickpulver
-// @version      1.1
+// @version      1.2
 // @description  Pin the links that actually matter to the top of the Play Console sidebar
 // @match        https://play.google.com/console/*
 // @grant        none
@@ -15,6 +15,7 @@
     ['Store listing', 'main-store-listing', 'storefront'],
     ['Internal testing', 'tracks/internal-testing', 'science'],
     ['Closed testing', 'closed-testing', 'lock'],
+    ['Open testing', 'tracks/open-testing', 'public'],
     ['Production', 'tracks/production', 'rocket_launch'],
     ['App signing', 'keymanagement', 'key'],
   ];

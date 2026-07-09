@@ -13,6 +13,7 @@ A **Quick** section right below "All apps" on every app page:
 | Store listing | Edit page of the default store listing |
 | Internal testing | Internal testing track |
 | Closed testing | Closed testing tracks |
+| Open testing | Open testing track |
 | Production | Production track |
 | App signing | Signing key certificates (`/keymanagement` — no longer linked anywhere in the new nav) |
 
